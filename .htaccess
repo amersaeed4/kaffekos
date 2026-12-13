@@ -13,6 +13,15 @@ RewriteEngine On
 
 ## End - RewriteBase
 
+## Begin - Redirects
+# Canonical host: send www to the bare domain
+RewriteCond %{HTTP_HOST} ^www\.kaffekos\.pk$ [NC]
+RewriteRule ^(.*)$ https://kaffekos.pk/$1 [R=301,L]
+
+# Old journal post (EN + NO) now lives on the About page
+RewriteRule ^(no/)?journal/welcome-to-kaffekos/?$ /$1about [R=301,L]
+## End - Redirects
+
 ## Begin - X-Forwarded-Proto
 # In some hosted or load balanced environments, SSL negotiation happens upstream.
 # In order for Grav to recognize the connection as secure, you need to uncomment
