@@ -3,9 +3,9 @@ title: Home
 hero:
     image: hero-facade.jpg
     focus: 60%
-    eyebrow: 'Norwegian Coffee House · Lahore'
+    eyebrow: 'Norwegian Coffee House · Johar Town, Lahore'
     title: 'Nordic warmth, brewed in Lahore.'
-    subtitle: 'Premium Hausbrandt coffee, warm hospitality and a relaxed Scandinavian café feel. A little piece of Norway in the heart of Lahore.'
+    subtitle: 'Your cosy coffee shop in Johar Town: premium Hausbrandt coffee, warm hospitality and a relaxed Scandinavian café feel. A little piece of Norway in the heart of Lahore.'
     btn1_label: 'Explore the menu >'
     btn1_url: /menu
     btn2_label: 'Find us'
@@ -15,8 +15,8 @@ hero:
 intro:
     enabled: true
     eyebrow: Velkommen
-    title: 'Welcome to Kaffekos'
-    text: "In Norway, **kos** is the feeling of warmth, comfort and good company. It is a candle on the table, a hot cup in your hands and nowhere else to be.\n\nKaffekos brings that feeling to Lahore: carefully crafted coffee with rich aroma and smooth taste, simple Nordic-inspired bites, and a calm, clean space where friends and family can slow down."
+    title: 'Welcome to Kaffekos, a cafe in Johar Town'
+    text: "In Norway, **kos** is the feeling of warmth, comfort and good company. It is a candle on the table, a hot cup in your hands and nowhere else to be.\n\nKaffekos brings that feeling to Lahore. At our cafe in Johar Town you will find carefully crafted coffee with rich aroma and smooth taste, simple Nordic-inspired bites, and a calm, clean space where friends and family can slow down."
     image: welcome-interior.jpg
     image2: welcome-cappuccino.jpg
     link_label: 'Read our story'
@@ -100,12 +100,12 @@ visit:
     enabled: true
     eyebrow: Velkommen
     title: 'Come and sit with us'
-    text: 'The kettle is on. Find us in Lahore and stay a while.'
+    text: 'The kettle is on. Find us at our cafe in Johar Town, Lahore, and stay a while.'
 metadata:
-    description: 'Kaffekos is a Norwegian-inspired coffee house in Johar Town, Lahore. Coffee, Comfort, Connection: premium Hausbrandt coffee, warm bakes and a cosy Scandinavian atmosphere.'
+    description: 'Kaffekos is a Norwegian-inspired coffee shop in Johar Town, Lahore. Coffee, Comfort, Connection: premium Hausbrandt coffee, warm bakes and a cosy Scandinavian atmosphere.'
 seo:
-    title: 'Kaffekos | Best Norwegian Coffee Shop in Lahore'
-    description: 'Kaffekos is a Norwegian coffee shop in Johar Town, Lahore, brewing every cup with Hausbrandt, premium Italian coffee beans from Trieste. Visit us for kos.'
-    keywords: 'best coffee shop in Lahore, best cafe in Lahore, Norwegian coffee shop in Lahore, Norwegian cafe, best coffee beans from Hausbrandt Italy, Hausbrandt coffee Lahore, Hausbrandt Pakistan, Italian coffee beans, coffee shop Johar Town, Scandinavian cafe Lahore, cafe near me'
+    title: 'Kaffekos | Norwegian Coffee Shop in Johar Town, Lahore'
+    description: 'Kaffekos is a Norwegian coffee shop in Johar Town, Lahore, brewing every cup with Hausbrandt, premium Italian coffee beans from Trieste. Visit our cafe in Johar Town for kos.'
+    keywords: 'coffee shop in Johar Town, cafe in Johar Town, coffee shop Johar Town Lahore, cafe Johar Town Lahore, best coffee shop in Lahore, best cafe in Lahore, Norwegian coffee shop in Lahore, Norwegian cafe, best coffee beans from Hausbrandt Italy, Hausbrandt coffee Lahore, Hausbrandt Pakistan, Italian coffee beans, Scandinavian cafe Lahore, cafe near me'
 ---
 
