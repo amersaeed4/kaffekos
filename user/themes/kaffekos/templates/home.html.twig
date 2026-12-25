@@ -4,7 +4,11 @@
 {% set hero = header.hero ?? {} %}
 {% set hero_img = hero.image ? page.media[hero.image] : null %}
 
-{% block body_class %}is-home page-home{% endblock %}
+{# Seasonal extras: they switch themselves on and off by date (theme settings: seasonal.*, Lahore time) #}
+{% set xmas = kk_season('christmas') %}
+{% set quaid = kk_season('quaid') %}
+
+{% block body_class %}is-home page-home{{ xmas ? ' is-xmas' : '' }}{{ quaid ? ' is-quaid' : '' }}{% endblock %}
 {# the little Norwegian word chips explain themselves in English; in Norwegian they stand alone #}
 {% set gloss = 'KK.GLOSS'|t == 'show' %}
 
@@ -14,6 +18,12 @@
 {% block hero %}
 <section class="hero hero-fun"{% if hero_img %} style="--hero: url('{{ kk.imgurlfit(hero_img, 2400, 3200) }}'); --hero-y: {{ hero.focus ?: '40%' }}"{% endif %}>
     <div class="hero-shade"></div>
+    {% if xmas %}
+        {{ kk.xmas_lights(26) }}
+        <div class="nw-snowfall xmas-snow" aria-hidden="true">
+            {% for j in 0..21 %}<i class="nw-snow" style="left: {{ (j * 4.6 + 2)|round }}%; --s: {{ 8 + (j * 5) % 12 }}px; --t: {{ 11 + (j * 3) % 7 }}s; --d: {{ -((j * 5) % 13) }}s; --x: {{ ((j % 2) * 2 - 1) * (20 + (j * 7) % 30) }}px"></i>{% endfor %}
+        </div>
+    {% endif %}
     <span class="hm-chip hm-chip-1" aria-hidden="true"><b>Kaffe</b>{% if gloss %} coffee{% endif %}</span>
     <span class="hm-chip hm-chip-2" aria-hidden="true"><b>Kos</b>{% if gloss %} cosiness{% endif %}</span>
     <span class="hm-chip hm-chip-3" aria-hidden="true">{{ kk.flag_no() }}<b>Skål</b>{% if gloss %} cheers{% endif %}</span>
@@ -42,6 +52,8 @@
                     <span class="hm-brew-arrow" aria-hidden="true">{{ kk.icon('arrow', 15) }}</span>
                 </a>
             {% endif %}
+            {% if xmas %}<a class="hm-fest hm-fest--xmas" href="#season"><span class="hm-fest-icon" aria-hidden="true">{{ kk.icon('snow', 14) }}</span>{{ 'KK.HOME.XMAS_PILL'|t }}</a>{% endif %}
+            {% if quaid %}<a class="hm-fest hm-fest--quaid" href="#season"><span class="hm-fest-icon" aria-hidden="true">{{ kk.crescent_star('', 'ss-moon-pill') }}</span>{{ 'KK.HOME.QUAID_PILL'|t }}</a>{% endif %}
             {% if pink %}<span class="hm-pink" title="{{ 'KK.HOME.PINK_TEXT'|t }}"><span class="hm-pink-icon">{{ kk.ribbon(15) }}</span>{{ 'KK.HOME.PINK_SHORT'|t }}</span>{% endif %}
         </div>
 
@@ -77,12 +89,12 @@
         {% endif %}
     </div>
 </section>
-<div class="hm-ticker{{ pink ? ' is-pink' : '' }}" aria-hidden="true">
+<div class="hm-ticker{{ pink ? ' is-pink' : '' }}{{ xmas ? ' is-xmas' : '' }}" aria-hidden="true">
     <div class="hm-ticker-band">
         <div class="hm-ticker-track">
             {% for g in 1..2 %}
                 <div class="hm-ticker-group">
-                    {% for w in ('KK.HOME.TICKER'|t)|split(',') %}<span>{{ w|trim }}</span>{% endfor %}
+                    {% for w in ((xmas ? 'KK.HOME.TICKER_XMAS' : 'KK.HOME.TICKER')|t)|split(',') %}<span>{{ w|trim }}</span>{% endfor %}
                 </div>
             {% endfor %}
         </div>
@@ -91,6 +103,36 @@
 {% endblock %}
 
 {% block content %}
+
+{# ------------------------------------------------------------- SEASON: Christmas + Quaid-e-Azam birthday (date-switched) #}
+{% if xmas or quaid %}
+<section class="section hm-season{{ xmas and quaid ? ' has-both' : '' }}" id="season">
+    <div class="wrap hm-season-grid">
+        {% if xmas %}
+        <article class="ss-card ss-xmas reveal">
+            <div class="ss-art">{{ kk.xmas_tree('KK.HOME.XMAS_ALT'|t) }}</div>
+            <div class="ss-body">
+                <p class="ss-tag">{{ 'KK.HOME.XMAS_EYEBROW'|t }}</p>
+                <h2>{{ 'KK.HOME.XMAS_TITLE'|t }}</h2>
+                <p>{{ 'KK.HOME.XMAS_TEXT'|t }}</p>
+                <a class="btn btn-ghost" href="{{ kk.href('/contact') }}">{{ 'KK.FIND_US'|t }}</a>
+            </div>
+        </article>
+        {% endif %}
+        {% if quaid %}
+        <article class="ss-card ss-quaid reveal">
+            <div class="ss-art">{{ kk.crescent_star('KK.HOME.QUAID_ALT'|t, 'ss-moon-card') }}</div>
+            <div class="ss-body">
+                <p class="ss-tag">{{ 'KK.HOME.QUAID_EYEBROW'|t }}</p>
+                <h2>{{ 'KK.HOME.QUAID_TITLE'|t }}</h2>
+                <p>{{ 'KK.HOME.QUAID_TEXT'|t }}</p>
+                <p class="ss-motto"><span>{{ 'KK.HOME.QUAID_MOTTO'|t }}</span><span>{{ 'KK.HOME.QUAID_ZINDABAD'|t }}</span></p>
+            </div>
+        </article>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
 
 {# ------------------------------------------------------------- WELCOME #}
 {% set intro = header.intro ?? {} %}

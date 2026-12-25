@@ -41,6 +41,25 @@ class Kaffekos extends Theme
         $twig->twig->addFunction(new \Twig\TwigFunction('kk_lang_prefix', [$this, 'langPrefix']));
         $twig->twig->addFunction(new \Twig\TwigFunction('kk_date', [$this, 'localDate']));
         $twig->twig->addFunction(new \Twig\TwigFunction('kk_l', [$this, 'localized']));
+        $twig->twig->addFunction(new \Twig\TwigFunction('kk_season', [$this, 'seasonActive']));
+    }
+
+    /**
+     * Is a seasonal home page extra (christmas, quaid) switched on right now? It switches itself on and off:
+     * theme config seasonal.<name>.from (first day shown) and seasonal.<name>.until (first day NOT shown), both
+     * as Y-m-d in Lahore time (UTC+5, no daylight saving). Empty or missing dates mean it is off.
+     */
+    public function seasonActive(string $name): bool
+    {
+        $range = $this->grav['config']->get('themes.kaffekos.seasonal.' . $name);
+        $from  = is_array($range) ? (string)($range['from'] ?? '') : '';
+        $until = is_array($range) ? (string)($range['until'] ?? '') : '';
+        if ($from === '' || $until === '') {
+            return false;
+        }
+        $today = gmdate('Y-m-d', time() + 5 * 3600);
+
+        return $today >= $from && $today < $until;
     }
 
     /** Language of the current request, e.g. "en" or "no". */

@@ -167,3 +167,41 @@
 } -%}
 <span class="hm-stick hm-stick-{{ name }}" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="23" fill="#fff"/>{{ art[name]|raw }}</svg></span>
 {% endmacro %}
+
+{# ---- Seasonal art (Christmas, Quaid-e-Azam Day). Shown only while the date switch in the theme settings is on. ---- #}
+
+{# String of twinkling lights hung along the top of the hero #}
+{% macro xmas_lights(count) %}
+{%- set colours = ['#e63946', '#f4b63f', '#2ea36b', '#4cc9f0', '#ff7ab8'] -%}
+<div class="xmas-lights" aria-hidden="true">
+    {% for i in 0..((count ?: 24) - 1) %}<i style="--c: {{ colours[i % 5] }}; --d: {{ -((i * 7) % 11) / 5 }}s; --l: {{ (i % 2) ? 26 : 12 }}px"></i>{% endfor %}
+</div>
+{% endmacro %}
+
+{# Decorated Christmas tree with a star on top #}
+{% macro xmas_tree(alt) %}
+<svg class="ss-tree" viewBox="0 0 200 250" role="img" aria-label="{{ alt }}" focusable="false">
+    <path class="ss-tree-star" d="M100 6l7.4 15.2 16.7 2.3-12.1 11.7 3 16.6L100 43.9 85 51.8l3-16.6L75.9 23.5l16.7-2.3z" fill="#ffd45e" stroke="#f4b63f" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M100 38 56 100h22L40 158h30L28 214h144l-42-56h30l-38-58h22z" fill="#1f8a52"/>
+    <path d="M100 38 78 100h22zM70 158l30-58 30 58zM28 214l42-56h60l42 56z" fill="#2ea36b" opacity=".55"/>
+    <rect x="86" y="214" width="28" height="24" rx="3" fill="#7a4a2b"/>
+    <path d="M44 150c22 8 44 3 64-6s44-12 54-4M34 206c28 8 56 4 84-4s44-10 52-2M66 96c18 6 36 3 52-4" fill="none" stroke="#ffd45e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/>
+    <g class="ss-baubles">
+        <circle cx="86" cy="118" r="6" fill="#e63946"/><circle cx="118" cy="132" r="6" fill="#f4b63f"/>
+        <circle cx="62" cy="178" r="6.5" fill="#4cc9f0"/><circle cx="104" cy="170" r="6.5" fill="#e63946"/>
+        <circle cx="142" cy="190" r="6.5" fill="#ff7ab8"/><circle cx="82" cy="204" r="6" fill="#f4b63f"/>
+        <circle cx="124" cy="206" r="6" fill="#e63946"/>
+    </g>
+    <g transform="translate(14 222)"><rect width="36" height="26" rx="3" fill="#e63946"/><path d="M16 0h4v26h-4zM0 11h36v4H0z" fill="#fff" opacity=".9"/></g>
+    <g transform="translate(152 226)"><rect width="32" height="22" rx="3" fill="#4cc9f0"/><path d="M14 0h4v22h-4zM0 9h32v4H0z" fill="#fff" opacity=".9"/></g>
+</svg>
+{% endmacro %}
+
+{# Crescent moon and five-point star #}
+{% macro crescent_star(alt, id) %}
+<svg class="ss-crescent" viewBox="0 0 200 200"{% if alt %} role="img" aria-label="{{ alt }}"{% else %} aria-hidden="true"{% endif %} focusable="false">
+    <defs><mask id="{{ id ?: 'ss-moon-cut' }}"><rect width="200" height="200" fill="#fff"/><circle cx="116" cy="94" r="62" fill="#000"/></mask></defs>
+    <circle cx="92" cy="100" r="74" fill="#fff" mask="url(#{{ id ?: 'ss-moon-cut' }})"/>
+    <path class="ss-star" d="M146 52l7.6 17.4 18.9 1.8-14.3 12.5 4.2 18.5-16.4-9.7-16.4 9.7 4.2-18.5-14.3-12.5 18.9-1.8z" fill="#fff" transform="translate(-6 8)"/>
+</svg>
+{% endmacro %}

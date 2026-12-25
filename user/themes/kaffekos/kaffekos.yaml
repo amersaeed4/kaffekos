@@ -43,6 +43,12 @@ business:
   lng: '74.3024827'
   price_range: 'Rs. 300 - 1500'
 
+# Home page extras that switch themselves on and off by date (Lahore time).
+# "from" = first day shown, "until" = first day NOT shown. Clear a date to turn the extra off.
+seasonal:
+  christmas: { from: '2026-12-25', until: '2026-12-27' }
+  quaid: { from: '2026-12-25', until: '2026-12-27' }
+
 google:
   refresh_hours: 6
   max_calls_per_day: 6
