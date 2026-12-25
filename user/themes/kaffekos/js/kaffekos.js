@@ -249,7 +249,7 @@
                 if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
             });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-        $$('.section-head, .feature, .menu-item, .menu-block, .review, .split-media, .split-text, .photo, .member, .post-card, .card, .visit-info, .visit-map, .kos-inner, .ab-card, .ab-eq, .ab-hello-grid, .hm-stat')
+        $$('.section-head, .feature, .menu-item, .menu-block, .review, .split-media, .split-text, .photo, .member, .post-card, .card, .visit-info, .visit-map, .kos-inner, .ab-card, .ab-eq, .ab-hello-grid, .hm-stat, .ss-card')
             .forEach(function (el) {
                 if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); io.observe(el); }
             });
